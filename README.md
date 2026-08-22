@@ -1,121 +1,83 @@
 # Invest App
 
-Aplicação web para cadastro e acompanhamento de investimentos com autenticação por JWT, cookies e dashboard de carteira.
+Este projeto é uma aplicação web em Rust para controlar investimentos pessoais. Ele permite cadastrar usuários, autenticar no sistema, registrar ativos financeiros e acompanhar o desempenho da carteira em um painel simples e funcional.
 
-## Funcionalidades
+## O que o projeto faz
 
-- Cadastro e autenticação de usuários
-- Login com cookie HTTP-only e JWT
-- Cadastro, listagem e edição de ativos
-- Dashboard com resumo da carteira
-- Cálculo de valor total investido, valor atual e lucro/prejuízo
-- Validações de entrada e mensagens de erro amigáveis
-- Templates HTML com Askama
-- Banco PostgreSQL em Docker
-- Testes automatizados de regras principais
+- Cria contas de usuários com senha segura
+- Realiza login com autenticação por JWT e cookie
+- Registra ativos como ações, FIIs, ETFs e outros investimentos
+- Permite editar informações do ativo
+- Calcula o valor total investido, valor atual e lucro/prejuízo
+- Exibe um dashboard com resumo da carteira
+- Guarda os dados em PostgreSQL com SQLx
 
-## Tecnologias
+## Como executar a aplicação
 
-- Rust
-- Axum
-- SQLx + PostgreSQL
-- Askama
-- JWT (jsonwebtoken)
-- BCrypt
-- Docker
+### Pré-requisitos
 
-## Requisitos
+- Rust e Cargo instalados
+- Docker instalado e em execução
 
-- Rust
-- Cargo
-- Docker Desktop ou Docker Engine
+### Passos
 
-## Configuração local
-
-1. Clone o repositório
-2. Copie o arquivo `.env.example` para `.env`
-3. Ajuste as variáveis de ambiente
-
-```env
-DATABASE_URL=postgresql://postgres:postgres@localhost:5432/invest_app
-JWT_SECRET=sua_chave_secreta
-```
-
-## Executando a aplicação
-
-### 1) Subir o banco PostgreSQL com Docker
+1. Clone este repositório
+2. Crie um arquivo `.env` com base no `.env.example`
+3. Inicie o banco com Docker:
 
 ```bash
 docker compose up -d
 ```
 
-### 2) Iniciar a aplicação
+4. Rode a aplicação:
 
 ```bash
 cargo run
 ```
 
-A aplicação fica disponível em:
+5. Acesse no navegador:
 
 ```text
 http://127.0.0.1:3000/login
 ```
 
-## Rotas principais
+## Quais tecnologias foram usadas
 
-- `GET /` — página inicial
-- `GET /login` — formulário de login
-- `POST /login` — autenticação do usuário
-- `GET /register` — formulário de cadastro
-- `POST /register` — cadastro do usuário
-- `GET /assets` — dashboard da carteira
-- `GET /assets/create` — formulário para cadastro de ativos
-- `POST /assets/create` — criação de ativo
-- `GET /assets/:id/update` — formulário de edição
-- `POST /assets/:id/update` — atualização do ativo
+- Rust
+- Axum
+- SQLx
+- PostgreSQL
+- Askama
+- JWT (jsonwebtoken)
+- BCrypt
+- Docker
 
-## Estrutura do projeto
+## Qual melhoria foi implementada
 
-```text
-invest-app/
-├── Cargo.toml
-├── docker-compose.yml
-├── Dockerfile
-├── README.md
-├── .env.example
-├── src/
-│   ├── db.rs
-│   ├── main.rs
-│   ├── models/
-│   │   └── mod.rs
-│   └── routes/
-│       ├── asset.rs
-│       ├── auth.rs
-│       ├── home.rs
-│       └── mod.rs
-├── templates/
-│   ├── assets.html
-│   ├── base.html
-│   ├── create_asset.html
-│   ├── login.html
-│   ├── register.html
-│   └── update_asset.html
-├── tests/
-│   └── integration_test.rs
-└── migrations/
-    └── 001_init.sql
-```
+A principal melhoria foi transformar a base inicial em um dashboard real de carteira de investimentos. Adicionei:
 
-## Testes
+- formulário mais completo para cadastrar ativos
+- campos extras como tipo, preço atual e observações
+- cálculo do valor total da carteira
+- resumo financeiro com lucro/prejuízo
+- validações mais claras para erros de cadastro e login
+- páginas de login, cadastro e dashboard mais amigáveis
+- testes cobrindo validações e cálculos principais
 
-Para executar a suíte atual:
+## Como testar a versão
+
+Execute:
 
 ```bash
 cargo test
 ```
 
-## Observações
+Se quiser testar a aplicação inteira localmente, siga os passos de execução acima e depois acesse `/login` no navegador.
 
-- O dashboard calcula o valor atual da carteira e o resultado líquido usando o preço atual e o preço de compra.
-- O usuário só consegue visualizar e alterar seus próprios ativos.
-- O banco é criado automaticamente na inicialização do app, com ajustes para manter colunas de ativos recentes.
+## O que aprendi durante o desafio
+
+Neste desafio aprendi a organizar melhor uma aplicação web em Rust, separando rotas, modelos e regras de negócio. Também entendi melhor como integrar Axum com SQLx, autenticação por JWT, uso de cookies e templates HTML com Askama. Além disso, foi muito útil praticar a criação de dashboard financeiro, validação de dados e escrita de testes para garantir que os principais fluxos funcionem corretamente.
+
+## Repositório
+
+Este projeto foi publicado em um repositório próprio do GitHub para manter a versão final do desafio disponível e revisável.
