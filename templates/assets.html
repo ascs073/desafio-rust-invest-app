@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 1100px; margin: 40px auto; font-family: Arial, sans-serif;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <h1>Dashboard da carteira</h1>
+        <a href="/assets/create" style="padding: 12px 18px; background: #198754; color: white; border-radius: 8px; text-decoration: none;">Adicionar ativo</a>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px;">
+        <div style="background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 12px; padding: 18px;">
+            <div style="color: #6c757d; font-size: 14px;">Total investido</div>
+            <div style="font-size: 28px; font-weight: bold; margin-top: 8px;">R$ {{ summary.total_invested }}</div>
+        </div>
+        <div style="background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 12px; padding: 18px;">
+            <div style="color: #6c757d; font-size: 14px;">Valor atual</div>
+            <div style="font-size: 28px; font-weight: bold; margin-top: 8px;">R$ {{ summary.total_current_value }}</div>
+        </div>
+        <div style="background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 12px; padding: 18px;">
+            <div style="color: #6c757d; font-size: 14px;">Lucro / prejuízo</div>
+            <div style="font-size: 28px; font-weight: bold; margin-top: 8px;">R$ {{ summary.total_profit }}</div>
+        </div>
+        <div style="background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 12px; padding: 18px;">
+            <div style="color: #6c757d; font-size: 14px;">Quantidade total</div>
+            <div style="font-size: 28px; font-weight: bold; margin-top: 8px;">{{ summary.total_quantity }}</div>
+        </div>
+    </div>
+
+    <table style="width: 100%; border-collapse: collapse; background: white; border: 1px solid #e9ecef; border-radius: 12px; overflow: hidden;">
+        <thead>
+            <tr style="background: #f8f9fa;">
+                <th style="padding: 12px; text-align: left;">Ativo</th>
+                <th style="padding: 12px; text-align: left;">Tipo</th>
+                <th style="padding: 12px; text-align: left;">Quantidade</th>
+                <th style="padding: 12px; text-align: left;">Compra</th>
+                <th style="padding: 12px; text-align: left;">Atual</th>
+                <th style="padding: 12px; text-align: left;">Valor atual</th>
+                <th style="padding: 12px; text-align: left;">Resultado</th>
+                <th style="padding: 12px; text-align: left;">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in assets %}
+            <tr style="border-top: 1px solid #e9ecef;">
+                <td style="padding: 12px;">
+                    <strong>{{ item.asset.name }}</strong><br>
+                    <small>{{ item.asset.symbol }}</small>
+                </td>
+                <td style="padding: 12px;">{{ item.asset.asset_type }}</td>
+                <td style="padding: 12px;">{{ item.asset.quantity }}</td>
+                <td style="padding: 12px;">R$ {{ item.asset.purchase_price }}</td>
+                <td style="padding: 12px;">R$ {{ item.asset.current_price }}</td>
+                <td style="padding: 12px;">R$ {{ item.current_value }}</td>
+                <td style="padding: 12px;">R$ {{ item.profit }}</td>
+                <td style="padding: 12px;">
+                    <a href="/assets/{{ item.asset.id }}/update" style="text-decoration: none; color: #0d6efd;">Editar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
